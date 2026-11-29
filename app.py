@@ -13,6 +13,7 @@ from matplotlib import colormaps
 import pandas as pd
 import univalent_image as U
 import steps as S
+import report as REP
 
 st.set_page_config(page_title="Univalent Image Transformer", layout="wide")
 st.title("Univalent Image Transformer")
@@ -106,6 +107,13 @@ with tab1:
             st.write(f"MSE = {q['MSE']:.2f},  PSNR = {q['PSNR']:.2f} dB,  SSIM = {q['SSIM']:.3f}")
         if not kind.startswith("Möb"):
             st.write(f"Pixels of the disc with no source in the image domain: {100 * (1 - ok.mean()):.2f} %")
+
+        st.subheader("Report")
+        lang = st.radio("Report language", ["English", "العربية"], horizontal=True)
+        params = {"a": a, "theta_deg": th} if kind.startswith("Möb") else {"eps": eps}
+        text = REP.build(A, It, valid, ok, q, "mobius" if kind.startswith("Möb") else "quad", params, interp_name, r, lang)
+        st.markdown(text)
+        st.download_button("Download the report (.md)", text, file_name="report.md", mime="text/markdown")
 
 # ---------------------------------------------------------------- tab 2: small image, every step
 with tab2:
